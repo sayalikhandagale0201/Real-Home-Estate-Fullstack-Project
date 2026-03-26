@@ -1,0 +1,10 @@
+CREATE TABLE property_inquiries (
+    id BIGSERIAL PRIMARY KEY,
+    property_id BIGINT NOT NULL,
+    renter_id BIGINT NOT NULL,
+    message TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
+    FOREIGN KEY (renter_id) REFERENCES users(id) ON DELETE CASCADE
+);
